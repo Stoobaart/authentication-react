@@ -35,6 +35,8 @@ export async function action({ request }) {
     throw new Error('Could not authenticate user.', 500);
   }
   
-  //  soon: manage the token
+  const resData = await response.json();
+  localStorage.setItem('token', resData.token);
+
   return redirect('/');
 }
