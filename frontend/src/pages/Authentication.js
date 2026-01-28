@@ -37,6 +37,9 @@ export async function action({ request }) {
   
   const resData = await response.json();
   localStorage.setItem('token', resData.token);
+  const expirationDate = new Date();
+  expirationDate.setHours(expirationDate.getHours() + 1);
+  localStorage.setItem('expiration', expirationDate.toISOString());
 
   return redirect('/');
 }
